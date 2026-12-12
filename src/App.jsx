@@ -15,7 +15,9 @@ const Bienestar = lazy(() => import('./pages/Bienestar'));
 const APropos = lazy(() => import('./pages/APropos'));
 const Contact = lazy(() => import('./pages/Contact'));
 const ContactMerci = lazy(() => import('./pages/ContactMerci'));
-const PolitiqueConfidentialite = lazy(() => import('./pages/PolitiqueConfidentialite'));
+const AvisoLegal = lazy(() => import('./pages/AvisoLegal'));
+const PoliticaPrivacidad = lazy(() => import('./pages/PoliticaPrivacidad'));
+const PoliticaCookies = lazy(() => import('./pages/PoliticaCookies'));
 const Blog = lazy(() => import('./pages/Blog'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
 const NotFound = lazy(() => import('./pages/NotFound'));
@@ -48,7 +50,9 @@ function App() {
                 <Route path={toRoutePath(ROUTES.A_PROPOS)} element={<APropos />} />
                 <Route path={toRoutePath(ROUTES.CONTACT)} element={<Contact />} />
                 <Route path={toRoutePath(ROUTES.CONTACT_MERCI)} element={<ContactMerci />} />
-                <Route path={toRoutePath(ROUTES.POLITIQUE_CONFIDENTIALITE)} element={<PolitiqueConfidentialite />} />
+                <Route path={toRoutePath(ROUTES.MENTIONS_LEGALES)} element={<AvisoLegal />} />
+                <Route path={toRoutePath(ROUTES.POLITIQUE_CONFIDENTIALITE)} element={<PoliticaPrivacidad />} />
+                <Route path={toRoutePath(ROUTES.POLITIQUE_COOKIES)} element={<PoliticaCookies />} />
                 <Route path={toRoutePath(ROUTES.BLOG)} element={<Blog />} />
                 <Route path={`${toRoutePath(ROUTES.BLOG)}/:slug`} element={<BlogPost />} />
                 <Route path="*" element={<NotFound />} />

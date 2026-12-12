@@ -12,7 +12,7 @@ const Footer = () => {
   // Rediriger ?mentions=1 vers la page dédiée
   React.useEffect(() => {
     if (searchParams.get('mentions') === '1') {
-      navigate(ROUTES.POLITIQUE_CONFIDENTIALITE, { replace: true });
+      navigate(ROUTES.MENTIONS_LEGALES, { replace: true });
     }
   }, [searchParams, navigate]);
 
@@ -23,7 +23,12 @@ const Footer = () => {
     { key: 'bienestar', path: ROUTES.BIENESTAR },
     { key: 'aPropos', path: ROUTES.A_PROPOS },
     { key: 'contact', path: ROUTES.CONTACT },
-    { key: 'mentionsLegales', path: ROUTES.POLITIQUE_CONFIDENTIALITE },
+  ];
+
+  const legalLinks = [
+    { key: 'mentionsLegales', path: ROUTES.MENTIONS_LEGALES },
+    { key: 'politiqueConfidentialite', path: ROUTES.POLITIQUE_CONFIDENTIALITE },
+    { key: 'politiqueCookies', path: ROUTES.POLITIQUE_COOKIES },
   ];
 
   return (
@@ -93,8 +98,21 @@ const Footer = () => {
 
         <div className="mt-12 pt-6 border-t border-white/20 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-white/60 text-sm">
-            © {new Date().getFullYear()} {t('brand.name')}. {t('footer.rights')}
+            © {new Date().getFullYear()} CLINICA LES LILAS SL. {t('footer.rights')}
           </p>
+          <nav aria-label={t('footer.legal')} className="flex flex-wrap justify-center items-center gap-x-2 gap-y-1 text-sm text-white/70">
+            {legalLinks.map((item) => (
+              <React.Fragment key={item.key}>
+                <Link to={item.path} className="hover:text-white transition-colors">
+                  {t(`navigation.${item.key}`)}
+                </Link>
+                <span aria-hidden>·</span>
+              </React.Fragment>
+            ))}
+            <button type="button" className="pdcc-open-modal hover:text-white transition-colors">
+              ⚙ {t('navigation.panelCookies')}
+            </button>
+          </nav>
         </div>
       </div>
     </footer>

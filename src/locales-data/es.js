@@ -14,6 +14,8 @@ export default {
       blog: 'Blog',
       mentionsLegales: 'Aviso legal',
       politiqueConfidentialite: 'Política de privacidad',
+      politiqueCookies: 'Política de cookies',
+      panelCookies: 'Panel de cookies',
     },
     common: {
       close: 'Cerrar',
@@ -40,6 +42,7 @@ export default {
       ariaLabel: 'Contactar por WhatsApp',
     },
     footer: {
+      legal: 'Información legal',
       tagline: 'Clínica privada de medicina integrativa',
       subtitle: 'Evaluación exhaustiva – Supervisión médica – Atención humana',
       navigation: 'Navegación',
@@ -87,9 +90,17 @@ export default {
         title: 'Contacto y citas | Clínica Les Lilas Alicante',
         description: 'Contacte con Clínica Les Lilas en Alicante. Solicite una primera consulta por teléfono, WhatsApp o formulario. Respuesta rápida.',
       },
+      mentionsLegales: {
+        title: 'Aviso legal | Clínica Les Lilas',
+        description: 'Aviso legal de CLINICA LES LILAS SL conforme a la LSSI-CE: datos identificativos, propiedad intelectual y condiciones de uso del sitio web.',
+      },
       politiqueConfidentialite: {
-        title: 'Aviso legal y política de privacidad | Clínica Les Lilas',
-        description: 'Aviso legal, política de privacidad y protección de datos personales. Clínica Les Lilas - Alicante.',
+        title: 'Política de privacidad | Clínica Les Lilas',
+        description: 'Política de privacidad de CLINICA LES LILAS SL: tratamiento de datos personales conforme al RGPD y la LOPDGDD.',
+      },
+      politiqueCookies: {
+        title: 'Política de cookies | Clínica Les Lilas',
+        description: 'Política de cookies de CLINICA LES LILAS SL: cookies utilizadas, finalidades, plazos y cómo configurarlas.',
       },
       notFound: {
         title: 'Página no encontrada | Clínica Les Lilas',
@@ -735,8 +746,16 @@ export default {
         submit: 'Enviar mi solicitud',
         submitLoading: 'Enviando...',
         submitError: 'Se ha producido un error. Por favor, inténtelo de nuevo.',
-        privacy: "Nuestro equipo le responde con la mayor brevedad para organizar su primera toma de contacto.",
-        rgpd: "Al enviar este formulario, acepta ser contactado por la clínica conforme a nuestra política de privacidad.",
+        dpTitle: 'PROTECCIÓN DE DATOS',
+        dpIntro: 'De conformidad con las normativas de protección de datos, le facilitamos la siguiente información del tratamiento:',
+        dpResponsable: 'Responsable: CLINICA LES LILAS SL',
+        dpFines: 'Fines del tratamiento: mantener una relación comercial y enviar comunicaciones de productos o servicios',
+        dpDerechos: 'Derechos que le asisten: acceso, rectificación, portabilidad, supresión, limitación y oposición',
+        dpMore: 'Más información del tratamiento en la',
+        dpLink: 'Política de privacidad',
+        rgpd: 'He leído y acepto la Política de privacidad para que se atienda mi solicitud. *',
+        marketing: 'Acepto el tratamiento de mis datos para el envío de comunicaciones de productos o servicios',
+        required: '* Campos obligatorios',
       },
       reasons: [
         { value: 'consultation', label: 'Solicitud de primera consulta' },
@@ -755,83 +774,6 @@ export default {
       bottomSection: {
         title: 'Un primer paso sencillo',
         text: "Llámenos, escríbanos o rellene el formulario. Le respondemos rápidamente para organizar su primera consulta.",
-      },
-    },
-    mentionsLegales: {
-      h1: 'Aviso Legal',
-      lastUpdate: 'Última actualización: marzo 2026',
-      content: {
-        informationsGenerales: {
-          title: '1. Información general',
-          text: 'En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y Comercio Electrónico (LSSI-CE), se facilitan a continuación los datos identificativos del titular de este sitio web:',
-          items: [
-            'Denominación social: Clínica Les Lilas [S.L.]',
-            'CIF: [B-XXXXXXXX]',
-            'Domicilio social: Avinguda de la Diagonal, 4, 03550 Sant Joan d\'Alacant, Alicante, España',
-            'Teléfono: +34 614 067 537',
-            'Correo electrónico: info@clinicaleslilas.com',
-            'Datos registrales: [Inscrita en el Registro Mercantil de Alicante, Tomo XX, Folio XX, Hoja A-XXXXX]',
-            'Autorización sanitaria: [N.º XXXXXXX] – Conselleria de Sanitat Valenciana',
-            'Delegado de Protección de Datos (DPD): info@clinicaleslilas.com',
-          ],
-        },
-        hebergeur: {
-          title: '2. Proveedor de alojamiento',
-          text: 'El sitio web está alojado por [Nombre del proveedor], con domicilio en [Dirección del proveedor]. Para cualquier consulta relativa al alojamiento, puede contactar directamente con el proveedor en la dirección indicada.',
-        },
-        conditionsUtilisation: {
-          title: '3. Condiciones generales de uso',
-          text: 'El acceso al sitio web es libre y gratuito, salvo el coste de conexión a Internet a cargo del usuario. La utilización del sitio implica la aceptación plena de las presentes condiciones. Clínica Les Lilas se reserva el derecho de modificar en cualquier momento y sin previo aviso el contenido, la presentación y la configuración del sitio. El usuario declara ser mayor de edad y disponer de capacidad jurídica suficiente para quedar vinculado por estas condiciones. El usuario se compromete a hacer un uso lícito del sitio y a no llevar a cabo acciones que puedan dañar los sistemas informáticos o los derechos de terceros. El acceso al sitio no supone el establecimiento de ninguna relación comercial ni médica automática entre el usuario y Clínica Les Lilas.',
-        },
-        propriete: {
-          title: '4. Propiedad intelectual e industrial',
-          text: 'Todos los contenidos del sitio web (textos, imágenes, logotipos, vídeos, gráficos, código fuente, estructura, diseño, marcas y nombres comerciales) son propiedad exclusiva de Clínica Les Lilas o de sus respectivos autores, y están protegidos por la legislación española e internacional en materia de propiedad intelectual e industrial. Queda expresamente prohibida su reproducción, distribución, comunicación pública o transformación, total o parcial, con fines comerciales, sin autorización escrita previa. El usuario podrá consultar, imprimir y descargar los contenidos para uso estrictamente personal y no comercial.',
-        },
-        politiqueLiens: {
-          title: '5. Política de enlaces',
-          text: 'El sitio puede contener enlaces a sitios web de terceros. Clínica Les Lilas no asume responsabilidad alguna sobre el contenido, la calidad o la disponibilidad de dichos sitios. El establecimiento de un hipervínculo hacia este sitio web está sujeto a autorización previa y escrita de Clínica Les Lilas. Todo enlace no debe inducir a error sobre la identidad o el origen de los contenidos, ni permitir la reproducción parcial de páginas mediante marcos (framing).',
-        },
-        responsabilite: {
-          title: '6. Exclusión de garantías y responsabilidad',
-          text: 'Clínica Les Lilas no garantiza la disponibilidad continua, la exactitud ni la exhaustividad de la información publicada en este sitio. La información médica se facilita únicamente con carácter informativo y no constituye asesoramiento médico personalizado. La clínica declina toda responsabilidad por los daños derivados del uso o de la imposibilidad de uso del sitio, de la presencia de virus informáticos, o de decisiones tomadas sobre la base de la información publicada.',
-        },
-        donnees: {
-          title: '7. Protección de datos personales',
-          text: 'De conformidad con el RGPD (UE 2016/679) y la Ley Orgánica 3/2018 (LOPDGDD), Clínica Les Lilas, como responsable del tratamiento, recoge y trata sus datos personales con el fin de responder a sus solicitudes y prestarle sus servicios. Los datos de salud son objeto de un tratamiento reforzado conforme al artículo 9 del RGPD. Puede ejercer los siguientes derechos contactando en info@clinicaleslilas.com:',
-          items: [
-            'Derecho de acceso a sus datos personales',
-            'Derecho de rectificación de datos inexactos',
-            'Derecho de supresión (derecho al olvido)',
-            'Derecho a la limitación del tratamiento',
-            'Derecho a la portabilidad de los datos',
-            'Derecho de oposición al tratamiento',
-            'Derecho a presentar una reclamación ante la AEPD (www.aepd.es)',
-          ],
-        },
-        cookies: {
-          title: '8. Cookies',
-          text: 'Este sitio utiliza cookies técnicas necesarias para su funcionamiento, y puede utilizar cookies analíticas para mejorar la experiencia del usuario. En su primera visita, se le solicitará su consentimiento para las cookies no esenciales. Puede modificar sus preferencias en cualquier momento a través de la configuración de su navegador. Para más información, consulte nuestra Política de cookies.',
-        },
-        activitesIllicites: {
-          title: '9. Notificación de contenidos ilícitos',
-          text: 'Si detecta que algún contenido accesible a través de este sitio vulnera derechos de terceros, es ilícito o contrario a las buenas costumbres, puede comunicárnoslo en info@clinicaleslilas.com indicando la URL afectada, la naturaleza de la infracción y sus datos de contacto. La recepción de dicha comunicación no implica el conocimiento efectivo previsto en la LSSI-CE ni conlleva automáticamente la obligación de retirar el contenido denunciado.',
-        },
-        modifications: {
-          title: '10. Modificaciones',
-          text: 'Clínica Les Lilas se reserva el derecho de modificar en cualquier momento el presente aviso legal, así como el contenido y la estructura del sitio, sin previo aviso. Las modificaciones entrarán en vigor desde el momento de su publicación. Se recomienda al usuario consultar esta página periódicamente.',
-        },
-        loi: {
-          title: '11. Ley aplicable y jurisdicción competente',
-          text: 'El presente sitio web se rige por la legislación española, en particular la Ley 34/2002 (LSSI-CE), la Ley Orgánica 3/2018 (LOPDGDD) y el RGPD (UE 2016/679). Para cualquier controversia derivada del uso de este sitio, las partes se someten a la jurisdicción de los tribunales de Alicante (España), salvo disposición legal en contrario.',
-        },
-      },
-    },
-    politiqueConfidentialite: {
-      h1: 'Política de privacidad',
-      content: {
-        intro: { title: 'Protección de datos', text: "Clínica Les Lilas se compromete a proteger la confidencialidad de los datos personales recogidos a través de este sitio. La información que nos transmite se utiliza únicamente para responder a sus solicitudes y organizar su atención." },
-        usage: { title: 'Uso de los datos', text: "Los datos recogidos (nombre, email, teléfono, mensaje) se tratan de forma confidencial y no se transmiten a terceros. Permiten a nuestro equipo contactarle y organizar su primera consulta." },
-        rights: { title: 'Sus derechos', text: "De conformidad con el RGPD, dispone de un derecho de acceso, rectificación y supresión de sus datos personales. Para ejercer estos derechos, contacte con nosotros a través del formulario o por email." },
       },
     },
     appointment: { fullName: 'Nombre', email: 'Email', phone: 'Teléfono', message: 'Mensaje' },

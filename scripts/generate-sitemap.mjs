@@ -15,7 +15,7 @@ function getMetadata(route) {
   if (route === ROUTES.HOME) return { changefreq: 'monthly', priority: '1.0' };
   if (route === ROUTES.BLOG) return { changefreq: 'weekly', priority: '0.8' };
   if (route.startsWith(`${ROUTES.BLOG}/`)) return { changefreq: 'monthly', priority: '0.7' };
-  if (route === ROUTES.POLITIQUE_CONFIDENTIALITE) return { changefreq: 'yearly', priority: '0.4' };
+  if ([ROUTES.MENTIONS_LEGALES, ROUTES.POLITIQUE_CONFIDENTIALITE, ROUTES.POLITIQUE_COOKIES].includes(route)) return { changefreq: 'yearly', priority: '0.4' };
   if (route === ROUTES.CONTACT) return { changefreq: 'monthly', priority: '0.8' };
   return { changefreq: 'monthly', priority: '0.9' };
 }

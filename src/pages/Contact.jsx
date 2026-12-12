@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useSearchParams, useNavigate } from 'react-router-dom';
+import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import { Clock, Mail, MapPin, Phone } from 'iconoir-react';
 import { useLanguageStore } from '../store/languageStore';
 import PageHead from '../components/PageHead';
@@ -21,6 +21,7 @@ const Contact = () => {
     language: '',
     message: '',
     privacy: false,
+    marketing: false,
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(null);
@@ -54,6 +55,8 @@ const Contact = () => {
           reason: formData.reason,
           language: formData.language,
           message: formData.message,
+          privacy_policy_accepted: formData.privacy ? 'Sí' : 'No',
+          consent_commercial_communications: formData.marketing ? 'Sí' : 'No',
         }),
       });
       const data = await res.json();
@@ -106,7 +109,7 @@ const Contact = () => {
                 <form id="contact-form" onSubmit={handleSubmit} className="space-y-6">
                 <div>
                   <label className="block text-sm font-medium text-primary mb-2">
-                    {t('contactPage.form.name')}
+                    {t('contactPage.form.name')} *
                   </label>
                   <input
                     type="text"
@@ -120,7 +123,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-primary mb-2">
-                    {t('contactPage.form.phone')}
+                    {t('contactPage.form.phone')} *
                   </label>
                   <input
                     type="tel"
@@ -134,7 +137,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-primary mb-2">
-                    {t('contactPage.form.email')}
+                    {t('contactPage.form.email')} *
                   </label>
                   <input
                     type="email"
@@ -196,9 +199,19 @@ const Contact = () => {
                     {submitError}
                   </p>
                 )}
-                <p className="text-sm text-text/70">
-                  {t('contactPage.form.privacy')}
-                </p>
+                <div className="rounded-lg bg-white/70 border border-primary/10 p-4 text-xs text-text/70 leading-relaxed space-y-1">
+                  <p className="font-semibold text-primary">{t('contactPage.form.dpTitle')}</p>
+                  <p>{t('contactPage.form.dpIntro')}</p>
+                  <p>{t('contactPage.form.dpResponsable')}</p>
+                  <p>{t('contactPage.form.dpFines')}</p>
+                  <p>{t('contactPage.form.dpDerechos')}</p>
+                  <p>
+                    {t('contactPage.form.dpMore')}{' '}
+                    <Link to={ROUTES.POLITIQUE_CONFIDENTIALITE} target="_blank" className="text-primary underline">
+                      {t('contactPage.form.dpLink')}
+                    </Link>
+                  </p>
+                </div>
                 <div className="flex items-start gap-3">
                   <input
                     type="checkbox"
@@ -213,6 +226,20 @@ const Contact = () => {
                     {t('contactPage.form.rgpd')}
                   </label>
                 </div>
+                <div className="flex items-start gap-3">
+                  <input
+                    type="checkbox"
+                    name="marketing"
+                    id="marketing"
+                    checked={formData.marketing}
+                    onChange={handleChange}
+                    className="mt-1 rounded border-primary/20"
+                  />
+                  <label htmlFor="marketing" className="text-sm text-text/70">
+                    {t('contactPage.form.marketing')}
+                  </label>
+                </div>
+                <p className="text-xs text-text/50">{t('contactPage.form.required')}</p>
                 <button
                   type="submit"
                   disabled={isSubmitting}

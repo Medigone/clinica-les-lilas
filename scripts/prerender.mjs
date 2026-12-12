@@ -168,6 +168,11 @@ async function prerenderRoute(browser, route) {
 
   await waitForApp(page);
 
+  // Retire les scripts injectés à l'exécution (ex. gtag) : ils doivent rester sous contrôle du bandeau cookies
+  await page.evaluate(() => {
+    document.querySelectorAll('script[data-runtime-only]').forEach((el) => el.remove());
+  });
+
   const html = await page.content();
   await writeRenderedRoute(route, html);
   await page.close();

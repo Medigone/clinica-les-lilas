@@ -2,9 +2,39 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
+    <!-- PD Cookie Consent : DOIT rester avant tout autre script/link (bloque gtag tant que l'utilisateur n'a pas accepté) -->
+    <link rel="stylesheet" href="https://pdcc.gdpr.es/pdcc.min.css">
+    <script charset="utf-8" src="https://pdcc.gdpr.es/pdcc.min.js"></script>
+    <script type="text/javascript">
+      if (window.PDCookieConsent) {
+        PDCookieConsent.config({
+          "brand": {
+            "dev": true,
+            "name": "GALYMOL ASESORES DE EMPRESAS",
+            "url": "https://www.galymol.es",
+            "websiteOwner": "CLINICA LES LILAS SL"
+          },
+          "showRejectButton": true,
+          "cookiePolicyLink": "https://clinicaleslilas.com/politica-cookies",
+          "hideModalIn": ["https://clinicaleslilas.com/politica-cookies"],
+          "styles": {
+            "primaryButton": { "bgColor": "#EEEEEE", "txtColor": "#333333" },
+            "secondaryButton": { "bgColor": "#EEEEEE", "txtColor": "#333333" },
+            "rejectButton": { "bgColor": "#EEEEEE", "txtColor": "#333333" }
+          }
+        });
+      }
+    </script>
     <!-- Google tag (gtag.js) — Analytics / Google Ads -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JVVG41EQLB"></script>
+    <!-- Inséré dynamiquement (pas de balise src statique) pour que le navigateur ne le précharge pas avant le consentement -->
     <script>
+      (function () {
+        var s = document.createElement('script');
+        s.async = true;
+        s.setAttribute('data-runtime-only', '');
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-JVVG41EQLB';
+        document.head.appendChild(s);
+      })();
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());

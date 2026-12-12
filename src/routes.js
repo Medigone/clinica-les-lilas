@@ -10,7 +10,8 @@ export const ROUTES = {
   A_PROPOS: '/sobre-nosotros',
   CONTACT: '/contacto',
   MENTIONS_LEGALES: '/aviso-legal',
-  POLITIQUE_CONFIDENTIALITE: '/aviso-legal',
+  POLITIQUE_CONFIDENTIALITE: '/politica-privacidad',
+  POLITIQUE_COOKIES: '/politica-cookies',
   CONTACT_MERCI: '/contacto/gracias',
   BLOG: '/blog',
 };
@@ -30,7 +31,9 @@ export const STATIC_INDEXABLE_ROUTES = [
   ROUTES.BIENESTAR,
   ROUTES.A_PROPOS,
   ROUTES.CONTACT,
+  ROUTES.MENTIONS_LEGALES,
   ROUTES.POLITIQUE_CONFIDENTIALITE,
+  ROUTES.POLITIQUE_COOKIES,
   ROUTES.BLOG,
 ];
 
@@ -59,8 +62,10 @@ export const LEGACY_REDIRECTS = [
   { from: '/a-propos', to: ROUTES.A_PROPOS },
   { from: '/contact', to: ROUTES.CONTACT },
   { from: '/contact/merci', to: ROUTES.CONTACT_MERCI },
-  { from: '/mentions-legales', to: ROUTES.POLITIQUE_CONFIDENTIALITE },
+  { from: '/mentions-legales', to: ROUTES.MENTIONS_LEGALES },
   { from: '/politique-confidentialite', to: ROUTES.POLITIQUE_CONFIDENTIALITE },
+  { from: '/politica-de-privacidad', to: ROUTES.POLITIQUE_CONFIDENTIALITE },
+  { from: '/politica-de-cookies', to: ROUTES.POLITIQUE_COOKIES },
   { from: '/hipertermia-oncologica', to: ROUTES.HIPERTERMIA },
   { from: '/sueroterapia', to: ROUTES.BIENESTAR },
   { from: '/medicina-regenerativa', to: ROUTES.TRAITEMENTS },
